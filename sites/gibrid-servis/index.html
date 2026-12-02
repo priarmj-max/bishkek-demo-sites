@@ -4,30 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Гибрид сервис — ремонт гибридных автомобилей, ул. Алтымышева, 96Б, Бишкек</title>
-<meta name="description" content="Гибрид сервис: полный сервис гибридных авто, ВВБ высоковольтные батареи от 3 000 c. Улица Алтымышева, 96Б, Бишкек. Рейтинг 4.8 в 2ГИС. Пн–Вс 10:00–19:00.">
-<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Гибрид сервис: полный сервис гибридных авто, высоковольтные батареи (ВВБ). Улица Алтымышева, 96Б, Бишкек. Рейтинг 4.8 в 2ГИС. Ежедневно 10:00–19:00.">
+<meta name="theme-color" content="#05080a">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { theme: { extend: {
-  colors: { ink:'#0e0e10', panel:'#17171a', line:'#26262b', brand:'#10b981', brand2:'#34d399' },
+  colors: { ink:'#05080a', panel:'#0c1214', line:'#18252a', volt:'#22e0a8', volt2:'#5cf2ff', amber:'#ffd166' },
   fontFamily: { sans:['Inter','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'] }
 }}}
 </script>
 <style>
   html{scroll-behavior:smooth}
-  body{-webkit-tap-highlight-color:transparent}
-  .glow{box-shadow:0 0 0 1px rgba(16,185,129,.35),0 10px 40px -10px rgba(16,185,129,.5)}
-  .grid-bg{background-image:linear-gradient(rgba(16,185,129,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.06) 1px,transparent 1px);background-size:32px 32px}
+  body{-webkit-tap-highlight-color:transparent;overflow-x:clip}
+  .noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
+
+  /* Прогресс прокрутки */
+  #progress{transform-origin:0 50%;transform:scaleX(0)}
+
+  /* Фон: сетка и светящиеся сферы */
+  .grid-bg{background-image:linear-gradient(rgba(34,224,168,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,224,168,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);animation:gridmove 14s linear infinite}
+  @keyframes gridmove{to{background-position:0 34px,34px 0}}
+  .orb{position:absolute;border-radius:9999px;filter:blur(60px);opacity:.55;pointer-events:none}
+  .orb-a{width:260px;height:260px;background:#22e0a8;top:-60px;left:-80px;animation:float1 11s ease-in-out infinite}
+  .orb-b{width:220px;height:220px;background:#1fb6ff;bottom:-40px;right:-70px;animation:float2 13s ease-in-out infinite}
+  @keyframes float1{50%{transform:translate(60px,40px) scale(1.15)}}
+  @keyframes float2{50%{transform:translate(-50px,-30px) scale(1.1)}}
+
+  /* Заголовок: слова поднимаются по очереди */
+  .word{display:inline-block;opacity:0;transform:translateY(.6em) rotate(2deg);animation:wordup .8s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes wordup{to{opacity:1;transform:none}}
+  .shine{background:linear-gradient(90deg,#22e0a8,#5cf2ff,#ffffff,#22e0a8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:300% 0}}
+
+  /* Батарея: зарядка */
+  .cell{opacity:.12;animation:charge 3.2s ease-in-out infinite}
+  .cell:nth-child(1){animation-delay:0s}.cell:nth-child(2){animation-delay:.35s}.cell:nth-child(3){animation-delay:.7s}.cell:nth-child(4){animation-delay:1.05s}.cell:nth-child(5){animation-delay:1.4s}
+  @keyframes charge{0%,10%{opacity:.12}30%,80%{opacity:1}100%{opacity:.12}}
+  .bolt{animation:bolt 1.6s ease-in-out infinite;transform-origin:center}
+  @keyframes bolt{0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px #ffd166)}50%{transform:scale(1.12);filter:drop-shadow(0 0 14px #ffd166)}}
+  .flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-32}}
+  .ring{animation:ring 3s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+
+  /* Бегущая строка */
+  .marquee{display:flex;width:max-content;animation:marquee 26s linear infinite}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* Появление при прокрутке */
+  .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+
+  /* Карточки с наклоном */
+  .tilt{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+  .tilt .glare{background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(92,242,255,.18),transparent 55%)}
+
+  /* Кнопка WhatsApp */
+  .wa-ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #25D366;animation:waring 2.4s ease-out infinite}
+  .wa-ring.r2{animation-delay:1.2s}
+  @keyframes waring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+  .wa-btn{animation:wobble 5s ease-in-out infinite}
+  @keyframes wobble{0%,88%,100%{transform:none}91%{transform:rotate(-6deg) scale(1.05)}94%{transform:rotate(6deg) scale(1.05)}97%{transform:rotate(-3deg)}}
+
+  /* Точка «открыто» */
+  .live{animation:live 1.6s ease-in-out infinite}
+  @keyframes live{50%{box-shadow:0 0 0 6px rgba(34,224,168,0)}0%{box-shadow:0 0 0 0 rgba(34,224,168,.6)}}
+
+  /* Маркер на карте */
+  .pin{animation:pin 2.2s ease-in-out infinite}
+  @keyframes pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .word{opacity:1;transform:none}
+    .js .rv{opacity:1;transform:none}
+    .cell{opacity:1}
+  }
 </style>
 </head>
-<body class="bg-ink text-zinc-100 font-sans antialiased overflow-x-hidden pb-24">
+<body class="bg-ink text-zinc-100 font-sans antialiased pb-28">
 
-<!-- Верхняя панель -->
-<header class="sticky top-0 z-40 bg-ink/85 backdrop-blur border-b border-line">
+<div id="progress" class="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-volt to-volt2"></div>
+
+<!-- Шапка -->
+<header class="sticky top-0 z-40 bg-ink/80 backdrop-blur border-b border-line">
   <div class="max-w-5xl mx-auto flex items-center justify-between px-4 h-14">
-    <a href="#top" class="font-extrabold tracking-tight text-lg">ГИБРИД<span class="text-brand">СЕРВИС</span></a>
-    <a href="tel:+996558398940" class="inline-flex items-center gap-2 rounded-full bg-brand text-black px-4 py-2 text-sm font-semibold active:scale-95 transition">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.4.56 3.5a1 1 0 01-.25 1z"/></svg>
+    <a href="#top" class="flex items-center gap-2 font-extrabold tracking-tight text-lg">
+      <svg class="w-6 h-6 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      ГИБРИД <span class="text-volt">сервис</span>
+    </a>
+    <a href="tel:+996558398940" class="inline-flex items-center gap-2 rounded-full bg-volt text-ink px-4 py-2 text-sm font-bold active:scale-95 transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.4.56 3.5a1 1 0 01-.25 1z"/></svg>
       Позвонить
     </a>
   </div>
@@ -36,120 +103,220 @@ tailwind.config = { theme: { extend: {
 <main id="top">
 
 <!-- HERO -->
-<section class="relative grid-bg">
-  <div class="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/70 to-ink"></div>
-  <div class="relative max-w-5xl mx-auto px-4 pt-10 pb-12">
-    <div class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-zinc-300">
-      <span id="statusDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-      <span id="statusText">Пн–Вс 10:00–19:00</span>
-    </div>
-    <h1 class="mt-5 text-4xl sm:text-6xl font-extrabold leading-[1.05] tracking-tight">
-      Ремонт гибридных<br><span class="text-brand">автомобилей</span>
-    </h1>
-    <p class="mt-4 max-w-xl text-zinc-300 text-base sm:text-lg">
-      Полный сервис гибридных авто на Алтымышева, 96Б. По акции из 2ГИС — диагностика в подарок при ремонте.
-    </p>
-    <div class="mt-7 flex flex-col sm:flex-row gap-3">
-      <a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Хочу%20уточнить%20стоимость%20и%20записаться." target="_blank" rel="noopener"
-         class="glow inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-black font-bold px-6 py-4 active:scale-[.98] transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h0c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7h0a9.8 9.8 0 01-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 012.9 6.9c0 5.4-4.4 9.9-9.8 9.9z"/></svg>
-        Написать в WhatsApp
-      </a>
-      <a href="#prices" class="inline-flex items-center justify-center rounded-xl border border-line bg-panel px-6 py-4 font-semibold text-zinc-100 active:scale-[.98] transition">Услуги и цены</a>
+<section class="relative overflow-hidden">
+  <img src="../../assets/gibrid-servis/1.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-[.14]">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink"></div>
+
+  <div class="relative max-w-5xl mx-auto px-4 pt-10 pb-10 grid md:grid-cols-[1.25fr_1fr] gap-8 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-zinc-300">
+        <span id="statusDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+        <span id="statusText">Ежедневно 10:00–19:00</span>
+      </div>
+
+      <h1 class="mt-5 text-[2.5rem] leading-[1.03] sm:text-6xl font-extrabold tracking-tight">
+        <span class="word" style="animation-delay:.05s">Ремонт</span>
+        <span class="word" style="animation-delay:.18s"><span class="shine">гибридных</span></span>
+        <span class="word" style="animation-delay:.31s">автомобилей</span>
+      </h1>
+      <p class="mt-4 text-zinc-300 text-base sm:text-lg max-w-xl rv">
+        Полный сервис гибридных авто на улице Алтымышева, 96Б. Высоковольтные батареи, насосы, фильтры ВВБ.
+      </p>
+
+      <div class="mt-5 inline-flex items-center gap-3 rounded-2xl border border-amber/30 bg-amber/10 px-4 py-3 rv">
+        <svg class="w-5 h-5 text-amber shrink-0 bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        <div>
+          <div class="font-bold text-amber">При ремонте — диагностика в подарок</div>
+          <div class="text-[11px] text-zinc-400">Акция из карточки компании в 2ГИС</div>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 rv">
+        <a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Хочу%20записаться%20на%20диагностику%20гибрида." target="_blank" rel="noopener"
+           class="relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-black font-bold px-6 py-4 active:scale-[.98] transition shadow-[0_10px_40px_-10px_rgba(37,211,102,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h0c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7h0a9.8 9.8 0 01-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 012.9 6.9c0 5.4-4.4 9.9-9.8 9.9z"/></svg>
+          Записаться в WhatsApp
+        </a>
+        <a href="#prices" class="inline-flex items-center justify-center rounded-xl border border-line bg-panel/80 px-6 py-4 font-semibold active:scale-[.98] transition">Цены</a>
+      </div>
     </div>
 
-    <!-- Быстрые факты -->
-    <dl class="mt-10 grid grid-cols-3 gap-2 sm:gap-4 max-w-xl">
-      <div class="rounded-2xl border border-line bg-panel/80 p-3 sm:p-4">
+    <!-- Анимированная батарея -->
+    <div class="relative mx-auto w-full max-w-[300px] rv" aria-hidden="true">
+      <div class="absolute inset-6 rounded-full border border-volt/40 ring"></div>
+      <div class="absolute inset-6 rounded-full border border-volt2/30 ring" style="animation-delay:1.5s"></div>
+      <svg viewBox="0 0 240 240" class="relative w-full h-auto">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#22e0a8"/><stop offset="1" stop-color="#5cf2ff"/></linearGradient>
+        </defs>
+        <path class="flow" d="M10 120 H52" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path class="flow" d="M188 120 H230" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="52" y="78" width="130" height="84" rx="14" fill="#0c1214" stroke="url(#g1)" stroke-width="3"/>
+        <rect x="182" y="104" width="10" height="32" rx="3" fill="#5cf2ff"/>
+        <g>
+          <rect class="cell" x="62" y="88" width="18" height="64" rx="4" fill="url(#g1)"/>
+          <rect class="cell" x="85" y="88" width="18" height="64" rx="4" fill="url(#g1)"/>
+          <rect class="cell" x="108" y="88" width="18" height="64" rx="4" fill="url(#g1)"/>
+          <rect class="cell" x="131" y="88" width="18" height="64" rx="4" fill="url(#g1)"/>
+          <rect class="cell" x="154" y="88" width="18" height="64" rx="4" fill="url(#g1)"/>
+        </g>
+        <path class="bolt" d="M126 96 L104 126 H118 L112 146 L136 114 H121 Z" fill="#ffd166"/>
+        <text x="117" y="196" text-anchor="middle" fill="#7d8f95" font-size="12" font-family="Inter,system-ui,sans-serif" letter-spacing="3">ВВБ · ГИБРИД</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Цифры -->
+  <div class="relative max-w-5xl mx-auto px-4 pb-10">
+    <dl class="grid grid-cols-3 gap-2 sm:gap-4">
+      <div class="rv rounded-2xl border border-line bg-panel/80 p-3 sm:p-4">
         <dt class="text-[11px] uppercase tracking-wider text-zinc-400">Рейтинг 2ГИС</dt>
-        <dd class="mt-1 text-2xl sm:text-3xl font-extrabold">4.8<span class="text-brand text-lg">★</span></dd>
+        <dd class="mt-1 text-2xl sm:text-3xl font-extrabold"><span class="count" data-to="4.8" data-dec="1">4.8</span><span class="text-amber text-lg">★</span></dd>
       </div>
-      <div class="rounded-2xl border border-line bg-panel/80 p-3 sm:p-4">
+      <div class="rv rounded-2xl border border-line bg-panel/80 p-3 sm:p-4" style="transition-delay:.1s">
         <dt class="text-[11px] uppercase tracking-wider text-zinc-400">Оценок</dt>
-        <dd class="mt-1 text-2xl sm:text-3xl font-extrabold">154</dd>
+        <dd class="mt-1 text-2xl sm:text-3xl font-extrabold"><span class="count" data-to="154" data-dec="0">154</span></dd>
       </div>
-      <div class="rounded-2xl border border-line bg-panel/80 p-3 sm:p-4">
-        <dt class="text-[11px] uppercase tracking-wider text-zinc-400">График</dt>
-        <dd class="mt-1 text-base sm:text-xl font-extrabold leading-tight">Пн–Вс<br>10–19</dd>
+      <div class="rv rounded-2xl border border-line bg-panel/80 p-3 sm:p-4" style="transition-delay:.2s">
+        <dt class="text-[11px] uppercase tracking-wider text-zinc-400">Ежедневно</dt>
+        <dd class="mt-1 text-2xl sm:text-3xl font-extrabold">10–19</dd>
       </div>
     </dl>
   </div>
 </section>
 
-<!-- УСЛУГИ И ЦЕНЫ -->
-<section id="prices" class="max-w-5xl mx-auto px-4 py-12">
-  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Услуги и цены</h2>
-  <p class="mt-2 text-sm text-zinc-400">Цены взяты из карточки Гибрид сервис в 2ГИС. Точную стоимость для вашего авто уточняйте у мастера.</p>
+<!-- Бегущая строка -->
+<div class="relative overflow-hidden border-y border-line bg-panel py-3" aria-hidden="true">
+  <div class="marquee text-sm sm:text-base font-semibold text-zinc-300 whitespace-nowrap">
+    <span class="px-4">Ремонт гибридных автомобилей</span><span class="text-volt">⚡</span>
+    <span class="px-4">ВВБ высоковольтные батареи</span><span class="text-volt">⚡</span>
+    <span class="px-4">Электрический водяной насос</span><span class="text-volt">⚡</span>
+    <span class="px-4">Фильтры ВВБ</span><span class="text-volt">⚡</span>
+    <span class="px-4">Диагностика в подарок при ремонте</span><span class="text-volt">⚡</span>
+    <span class="px-4">Ремонт гибридных автомобилей</span><span class="text-volt">⚡</span>
+    <span class="px-4">ВВБ высоковольтные батареи</span><span class="text-volt">⚡</span>
+    <span class="px-4">Электрический водяной насос</span><span class="text-volt">⚡</span>
+    <span class="px-4">Фильтры ВВБ</span><span class="text-volt">⚡</span>
+    <span class="px-4">Диагностика в подарок при ремонте</span><span class="text-volt">⚡</span>
+  </div>
+</div>
 
-  <div class="mt-6 grid gap-3 sm:grid-cols-2">
-    <article class="rounded-2xl border border-line bg-panel p-5">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="font-bold text-lg">ВВБ высоковольтные батареи</h3>
-        <span class="shrink-0 rounded-lg bg-brand/15 text-brand2 px-3 py-1 text-sm font-bold">от 3 000 c</span>
+<!-- ЦЕНЫ -->
+<section id="prices" class="max-w-5xl mx-auto px-4 py-14">
+  <h2 class="rv text-2xl sm:text-3xl font-extrabold tracking-tight">Услуги и цены</h2>
+  <p class="rv mt-2 text-sm text-zinc-400">Цены взяты из карточки Гибрид сервис в 2ГИС. Точную стоимость для вашего авто уточняйте у мастера.</p>
+
+  <div class="mt-7 grid gap-3 sm:grid-cols-3" style="perspective:900px">
+    <article class="tilt rv relative overflow-hidden rounded-2xl border border-line bg-panel p-5">
+      <div class="glare absolute inset-0 pointer-events-none"></div>
+      <div class="relative">
+        <div class="w-11 h-11 rounded-xl bg-volt/15 grid place-items-center text-volt">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v3M7 12.5h6M10 9.5v6"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-lg">ВВБ высоковольтные батареи</h3>
+        <div class="mt-3 inline-block rounded-lg bg-volt/15 text-volt px-3 py-1 text-sm font-bold">от 3 000 c</div>
       </div>
     </article>
-    <article class="rounded-2xl border border-line bg-panel p-5">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="font-bold text-lg">Электрический водяной насос</h3>
-        <span class="shrink-0 rounded-lg bg-brand/15 text-brand2 px-3 py-1 text-sm font-bold">от 9 999 c</span>
+    <article class="tilt rv relative overflow-hidden rounded-2xl border border-line bg-panel p-5" style="transition-delay:.1s">
+      <div class="glare absolute inset-0 pointer-events-none"></div>
+      <div class="relative">
+        <div class="w-11 h-11 rounded-xl bg-volt2/15 grid place-items-center text-volt2">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 5v3M12 16v3M5 12h3M16 12h3"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-lg">Электрический водяной насос</h3>
+        <div class="mt-3 inline-block rounded-lg bg-volt2/15 text-volt2 px-3 py-1 text-sm font-bold">от 9 999 c</div>
       </div>
     </article>
-    <article class="rounded-2xl border border-line bg-panel p-5">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="font-bold text-lg">Фильтры ВВБ</h3>
-        <span class="shrink-0 rounded-lg bg-brand/15 text-brand2 px-3 py-1 text-sm font-bold">от 1 500 c</span>
+    <article class="tilt rv relative overflow-hidden rounded-2xl border border-line bg-panel p-5" style="transition-delay:.2s">
+      <div class="glare absolute inset-0 pointer-events-none"></div>
+      <div class="relative">
+        <div class="w-11 h-11 rounded-xl bg-amber/15 grid place-items-center text-amber">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>
+        </div>
+        <h3 class="mt-4 font-bold text-lg">Фильтры ВВБ</h3>
+        <div class="mt-3 inline-block rounded-lg bg-amber/15 text-amber px-3 py-1 text-sm font-bold">от 1 500 c</div>
       </div>
-    </article>
-    <article class="rounded-2xl border border-line bg-panel p-5">
-      <div class="flex items-start justify-between gap-3">
-        <h3 class="font-bold text-lg">Полный сервис гибридных авто</h3>
-      </div>
-      <a class="mt-3 inline-block text-sm font-semibold text-brand2" href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Подскажите%20по%20обслуживанию%20гибрида." target="_blank" rel="noopener">Уточнить стоимость в WhatsApp →</a>
     </article>
   </div>
 
-  <div class="mt-3 rounded-2xl border border-brand/40 bg-brand/10 p-5">
-    <div class="text-xs uppercase tracking-wider text-brand2 font-bold">Акция из 2ГИС</div>
-    <p class="mt-1 font-semibold">Диагностика в подарок при ремонте</p>
+  <div class="rv mt-3 rounded-2xl border border-line bg-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h3 class="font-bold text-lg">Полный сервис гибридных авто</h3>
+      <p class="mt-1 text-sm text-zinc-400">Стоимость зависит от машины и неисправности.</p>
+    </div>
+    <a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Подскажите%20стоимость%20ремонта%20гибрида." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center rounded-xl border border-volt/40 bg-volt/10 text-volt px-5 py-3 text-sm font-bold active:scale-[.98] transition">Уточнить стоимость в WhatsApp →</a>
   </div>
+</section>
+
+<!-- КАК ЗАПИСАТЬСЯ -->
+<section class="max-w-5xl mx-auto px-4 pb-6">
+  <h2 class="rv text-2xl sm:text-3xl font-extrabold tracking-tight">Как записаться</h2>
+  <ol class="mt-6 grid gap-3 sm:grid-cols-3">
+    <li class="rv rounded-2xl border border-line bg-panel p-5">
+      <div class="text-4xl font-extrabold text-volt/80">01</div>
+      <div class="mt-2 font-bold">Напишите или позвоните</div>
+      <div class="mt-1 text-sm text-zinc-400">WhatsApp или телефон — кнопки на этой странице.</div>
+    </li>
+    <li class="rv rounded-2xl border border-line bg-panel p-5" style="transition-delay:.1s">
+      <div class="text-4xl font-extrabold text-volt2/80">02</div>
+      <div class="mt-2 font-bold">Приезжайте</div>
+      <div class="mt-1 text-sm text-zinc-400">Улица Алтымышева, 96Б. Ежедневно с 10:00 до 19:00.</div>
+    </li>
+    <li class="rv rounded-2xl border border-line bg-panel p-5" style="transition-delay:.2s">
+      <div class="text-4xl font-extrabold text-amber/80">03</div>
+      <div class="mt-2 font-bold">Диагностика в подарок</div>
+      <div class="mt-1 text-sm text-zinc-400">Если делаете ремонт — по акции из карточки 2ГИС.</div>
+    </li>
+  </ol>
 </section>
 
 <!-- ОТЗЫВЫ -->
 <section id="reviews" class="max-w-5xl mx-auto px-4 py-12">
-  <div class="flex items-end justify-between gap-4">
+  <div class="rv flex items-end justify-between gap-4">
     <div>
       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Отзывы клиентов</h2>
       <p class="mt-2 text-sm text-zinc-400">Реальные отзывы из 2ГИС</p>
     </div>
     <div class="text-right shrink-0">
-      <div class="text-3xl font-extrabold">4.8<span class="text-brand">★</span></div>
+      <div class="text-3xl font-extrabold">4.8<span class="text-amber">★</span></div>
       <div class="text-xs text-zinc-400">154 оценки</div>
     </div>
   </div>
 
-  <div class="mt-6 grid gap-3 md:grid-cols-3">
-    <figure class="rounded-2xl border border-line bg-panel p-5">
-      <blockquote class="text-zinc-200 leading-relaxed">«В другом сто делали диагностику час. Сказали непонятно что, чинить 15 тысяч. Обратилась к ним. Диагностика 10 минут, сращу поняли где искать. Починили, ушло полчаса всего. Настоящий профи. И по цене совсем недорого вышло, всем советую»</blockquote>
+  <div id="slider" class="rv noscroll mt-6 flex gap-3 overflow-x-auto snap-x snap-mandatory">
+    <figure class="snap-center shrink-0 w-full md:w-[calc(50%-6px)] rounded-2xl border border-line bg-panel p-6">
+      <div class="text-amber tracking-widest" aria-hidden="true">★★★★★</div>
+      <blockquote class="mt-3 text-zinc-200 leading-relaxed">«В другом сто делали диагностику час. Сказали непонятно что, чинить 15 тысяч. Обратилась к ним. Диагностика 10 минут, сращу поняли где искать. Починили, ушло полчаса всего. Настоящий профи. И по цене совсем недорого вышло, всем советую»</blockquote>
       <figcaption class="mt-4 text-sm text-zinc-400"><span class="font-semibold text-zinc-200">Айжан Орозбакова</span> · 26 апреля 2026 · 2ГИС</figcaption>
     </figure>
-    <figure class="rounded-2xl border border-line bg-panel p-5">
-      <blockquote class="text-zinc-200 leading-relaxed">«Дяда Дима четко заправил кондей, цены приемлимые»</blockquote>
+    <figure class="snap-center shrink-0 w-full md:w-[calc(50%-6px)] rounded-2xl border border-line bg-panel p-6">
+      <div class="text-amber tracking-widest" aria-hidden="true">★★★★★</div>
+      <blockquote class="mt-3 text-zinc-200 leading-relaxed">«Дяда Дима четко заправил кондей, цены приемлимые»</blockquote>
       <figcaption class="mt-4 text-sm text-zinc-400"><span class="font-semibold text-zinc-200">Бека Большой</span> · 12 июня 2026 · 2ГИС</figcaption>
     </figure>
-    <figure class="rounded-2xl border border-line bg-panel p-5">
-      <blockquote class="text-zinc-200 leading-relaxed">«Ото соонун байке бар экен ишиңиздерге ийгилик!!!!!»</blockquote>
+    <figure class="snap-center shrink-0 w-full md:w-[calc(50%-6px)] rounded-2xl border border-line bg-panel p-6">
+      <div class="text-amber tracking-widest" aria-hidden="true">★★★★★</div>
+      <blockquote class="mt-3 text-zinc-200 leading-relaxed">«Ото соонун байке бар экен ишиңиздерге ийгилик!!!!!»</blockquote>
       <figcaption class="mt-4 text-sm text-zinc-400"><span class="font-semibold text-zinc-200">Абдурахман Иматалиев</span> · 25 мая 2026 · 2ГИС</figcaption>
     </figure>
   </div>
+  <div id="dots" class="mt-4 flex justify-center gap-2" aria-hidden="true"></div>
 
-  <a href="https://2gis.kg/bishkek/firm/70000001078923074/tab/reviews" target="_blank" rel="noopener" class="mt-5 inline-block text-sm font-semibold text-brand2">Все отзывы в 2ГИС →</a>
+  <a href="https://2gis.kg/bishkek/firm/70000001078923074/tab/reviews" target="_blank" rel="noopener" class="rv mt-5 inline-block text-sm font-semibold text-volt">Все отзывы в 2ГИС →</a>
 </section>
 
 <!-- КОНТАКТЫ -->
 <section id="contacts" class="max-w-5xl mx-auto px-4 pb-14">
-  <div class="rounded-3xl border border-line bg-panel p-6 sm:p-8">
-    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Как нас найти</h2>
-    <dl class="mt-5 grid gap-5 sm:grid-cols-3">
+  <div class="rv relative overflow-hidden rounded-3xl border border-line bg-panel p-6 sm:p-8">
+    <div class="orb" style="width:200px;height:200px;background:#22e0a8;opacity:.18;right:-60px;top:-60px"></div>
+    <div class="relative flex items-start justify-between gap-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Как нас найти</h2>
+      <svg class="pin w-10 h-10 text-volt shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+    </div>
+    <dl class="relative mt-5 grid gap-5 sm:grid-cols-3">
       <div>
         <dt class="text-xs uppercase tracking-wider text-zinc-400">Адрес</dt>
         <dd class="mt-1 font-semibold">Улица Алтымышева, 96Б, Бишкек</dd>
@@ -158,15 +325,17 @@ tailwind.config = { theme: { extend: {
       <div>
         <dt class="text-xs uppercase tracking-wider text-zinc-400">График</dt>
         <dd class="mt-1 font-semibold">Пн — Вс 10:00–19:00</dd>
+        <dd id="statusText2" class="text-sm text-zinc-400">Без выходных</dd>
       </div>
       <div>
-        <dt class="text-xs uppercase tracking-wider text-zinc-400">Телефон</dt>
-        <dd class="mt-1"><a href="tel:+996558398940" class="font-semibold text-lg hover:text-brand2">+996 558 39-89-40</a></dd>
+        <dt class="text-xs uppercase tracking-wider text-zinc-400">Связь</dt>
+        <dd class="mt-1"><a href="tel:+996558398940" class="font-semibold text-lg hover:text-volt">+996 558 39-89-40</a></dd>
+        <dd class="text-sm text-zinc-400">WhatsApp: <a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта." target="_blank" rel="noopener" class="hover:text-volt">+996 999 19-39-90</a></dd>
       </div>
     </dl>
-    <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <a href="https://2gis.kg/bishkek/firm/70000001078923074" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand text-black px-6 py-4 font-bold active:scale-[.98] transition">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+    <div class="relative mt-7 flex flex-col sm:flex-row gap-3">
+      <a href="https://2gis.kg/bishkek/firm/70000001078923074" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-volt text-ink px-6 py-4 font-bold active:scale-[.98] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
         Открыть маршрут в 2ГИС
       </a>
       <a href="tel:+996558398940" class="inline-flex items-center justify-center rounded-xl border border-line px-6 py-4 font-semibold active:scale-[.98] transition">Позвонить</a>
@@ -177,28 +346,108 @@ tailwind.config = { theme: { extend: {
 
 <footer class="border-t border-line">
   <div class="max-w-5xl mx-auto px-4 py-8 text-center">
-    <div class="font-extrabold tracking-tight">ГИБРИД<span class="text-brand">СЕРВИС</span></div>
+    <div class="font-extrabold tracking-tight">ГИБРИД <span class="text-volt">сервис</span></div>
     <p class="mt-1 text-xs text-zinc-500">Улица Алтымышева, 96Б, Бишкек · +996 558 39-89-40</p>
     <p class="mt-6 text-[10px] leading-snug text-zinc-600">Демо-концепт сайта. Подготовлен специально для Гибрид сервис. Удалим по первой просьбе.</p>
   </div>
 </footer>
 
 <!-- Плавающая кнопка WhatsApp -->
-<a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Хочу%20уточнить%20стоимость%20и%20записаться." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"
-   class="fixed bottom-5 right-4 z-50 flex items-center gap-2 rounded-full bg-[#25D366] text-black font-bold pl-4 pr-5 py-3 shadow-2xl active:scale-95 transition">
-  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h0c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7h0a9.8 9.8 0 01-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 012.9 6.9c0 5.4-4.4 9.9-9.8 9.9z"/></svg>
-  <span class="text-sm">WhatsApp</span>
+<a href="https://wa.me/996999193990?text=Здравствуйте!%20Пишу%20с%20вашего%20сайта.%20Хочу%20записаться%20на%20диагностику%20гибрида." target="_blank" rel="noopener" aria-label="Написать в WhatsApp"
+   class="wa-btn fixed bottom-5 right-4 z-50 flex items-center gap-2 rounded-full bg-[#25D366] text-black font-bold pl-4 pr-5 py-3 shadow-2xl active:scale-95">
+  <span class="wa-ring"></span><span class="wa-ring r2"></span>
+  <svg class="relative w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h0c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7h0a9.8 9.8 0 01-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 012.9 6.9c0 5.4-4.4 9.9-9.8 9.9z"/></svg>
+  <span class="relative text-sm">WhatsApp</span>
 </a>
 
 <script>
-// Открыто / закрыто сейчас (Бишкек, UTC+6). Пн–Вс 10:00–19:00.
 (function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canIO = 'IntersectionObserver' in window;
+  if (!reduce && canIO) document.documentElement.classList.add('js');
+
+  // Открыто / закрыто (Бишкек, UTC+6). Ежедневно 10:00–19:00.
   var now = new Date(Date.now() + (new Date().getTimezoneOffset() + 360) * 60000);
   var m = now.getHours() * 60 + now.getMinutes();
-  var open = m >= 10*60 && m < 19*60;
-  var dot = document.getElementById('statusDot'), txt = document.getElementById('statusText');
-  dot.className = 'w-2 h-2 rounded-full ' + (open ? 'bg-emerald-400' : 'bg-zinc-500');
-  txt.textContent = (open ? 'Сейчас открыто' : 'Сейчас закрыто') + ' · Пн–Вс 10:00–19:00';
+  var open = m >= 600 && m < 1140;
+  var dot = document.getElementById('statusDot');
+  dot.className = 'w-2 h-2 rounded-full ' + (open ? 'bg-volt live' : 'bg-zinc-500');
+  document.getElementById('statusText').textContent = (open ? 'Сейчас открыто' : 'Сейчас закрыто') + ' · ежедневно 10:00–19:00';
+  document.getElementById('statusText2').textContent = open ? 'Сейчас открыто · без выходных' : 'Сейчас закрыто · без выходных';
+
+  // Прогресс прокрутки
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Счётчики
+  function countUp(el){
+    var to = parseFloat(el.dataset.to), dec = +el.dataset.dec, t0 = null, dur = 1400;
+    function step(t){
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = to.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Появление при прокрутке
+  if (!reduce && canIO){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.count').forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  }
+
+  // Наклон карточек цен
+  if (!reduce && matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.transform = 'rotateX(' + ((.5 - y) * 10) + 'deg) rotateY(' + ((x - .5) * 12) + 'deg) translateY(-4px)';
+        card.style.setProperty('--gx', (x * 100) + '%'); card.style.setProperty('--gy', (y * 100) + '%');
+      });
+      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+    });
+  }
+
+  // Карусель отзывов: точки и автопрокрутка
+  var slider = document.getElementById('slider'), dots = document.getElementById('dots');
+  var slides = slider.children, idx = 0, timer = null;
+  for (var i = 0; i < slides.length; i++){
+    var d = document.createElement('span');
+    d.className = 'h-2 rounded-full bg-zinc-700 transition-all w-2';
+    dots.appendChild(d);
+  }
+  function paint(){
+    var w = slides[0].getBoundingClientRect().width + 12;
+    idx = Math.round(slider.scrollLeft / w);
+    for (var k = 0; k < dots.children.length; k++){
+      dots.children[k].className = 'h-2 rounded-full transition-all ' + (k === idx ? 'w-6 bg-volt' : 'w-2 bg-zinc-700');
+    }
+  }
+  slider.addEventListener('scroll', function(){ window.requestAnimationFrame(paint); }, {passive:true});
+  paint();
+  function next(){
+    var w = slides[0].getBoundingClientRect().width + 12;
+    var max = slider.scrollWidth - slider.clientWidth;
+    var target = slider.scrollLeft + w > max + 2 ? 0 : slider.scrollLeft + w;
+    slider.scrollTo({left: target, behavior: 'smooth'});
+  }
+  function start(){ if (!reduce && !timer) timer = setInterval(next, 4500); }
+  function stop(){ clearInterval(timer); timer = null; }
+  slider.addEventListener('pointerdown', stop);
+  slider.addEventListener('touchstart', stop, {passive:true});
+  start();
 })();
 </script>
 </body>
