@@ -1,0 +1,201 @@
+﻿[
+    {
+        "slug":  "courtois",
+        "ok":  true,
+        "file":  "Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_(cropped).jpg"
+    },
+    {
+        "slug":  "lunin",
+        "ok":  true,
+        "file":  "Andriy_Lunin,_Real_Madrid,_2022.jpg",
+        "license":  "CC BY 2.0",
+        "artist":  "Fotografías Archimadrid.es",
+        "source":  "https://commons.wikimedia.org/wiki/File:Andriy_Lunin,_Real_Madrid,_2022.jpg"
+    },
+    {
+        "slug":  "asencio",
+        "ok":  false,
+        "why":  "no image found"
+    },
+    {
+        "slug":  "militao",
+        "ok":  true,
+        "file":  "Eder_Militao_2021.jpg",
+        "license":  "CC BY 3.0",
+        "artist":  "Real Madrid",
+        "source":  "https://commons.wikimedia.org/wiki/File:Eder_Militao_2021.jpg"
+    },
+    {
+        "slug":  "huijsen",
+        "ok":  true,
+        "file":  "Dean_Huijsen_2024.jpg",
+        "license":  "CC BY 3.0",
+        "artist":  "AFC Bournemouth",
+        "source":  "https://commons.wikimedia.org/wiki/File:Dean_Huijsen_2024.jpg"
+    },
+    {
+        "slug":  "trent",
+        "ok":  true,
+        "file":  "Trent_Alexander-Arnold_2018_(cropped).jpg",
+        "license":  "CC BY-SA 3.0",
+        "artist":  "Антон Зайцев",
+        "source":  "https://commons.wikimedia.org/wiki/File:Trent_Alexander-Arnold_2018_(cropped).jpg"
+    },
+    {
+        "slug":  "konate",
+        "ok":  true,
+        "file":  "Ibrahima_Konate_France_v_Senegal_16_June_2026-516_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Ibrahima_Konate_France_v_Senegal_16_June_2026-516_(cropped).jpg"
+    },
+    {
+        "slug":  "cucurella",
+        "ok":  true,
+        "file":  "Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Marc_Cucurella_Argentina_v_Spain_19_July_2026-064_(cropped).jpg"
+    },
+    {
+        "slug":  "carreras",
+        "ok":  true,
+        "file":  "ÁlvaroCarreras.jpg",
+        "license":  "CC BY 3.0",
+        "artist":  "Sport Lisboa e Benfica",
+        "source":  "https://commons.wikimedia.org/wiki/File:%C3%81lvaroCarreras.jpg"
+    },
+    {
+        "slug":  "rudiger",
+        "ok":  true,
+        "file":  "Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-002.jpg"
+    },
+    {
+        "slug":  "mendy",
+        "ok":  true,
+        "file":  "Ofrenda_de_la_Liga_y_la_Champions-49-L.Millán_(52109311048)_(Ferland_Mendy).jpg",
+        "license":  "CC BY 2.0",
+        "artist":  "Fotografías Archimadrid.es",
+        "source":  "https://commons.wikimedia.org/wiki/File:Ofrenda_de_la_Liga_y_la_Champions-49-L.Mill%C3%A1n_(52109311048)_(Ferland_Mendy).jpg"
+    },
+    {
+        "slug":  "dumfries",
+        "ok":  true,
+        "file":  "Edison_ndreca_inter_egnati_(cropped_Denzel_Dumfries).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Erjonallaraj",
+        "source":  "https://commons.wikimedia.org/wiki/File:Edison_ndreca_inter_egnati_(cropped_Denzel_Dumfries).jpg"
+    },
+    {
+        "slug":  "bellingham",
+        "ok":  true,
+        "file":  "Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg"
+    },
+    {
+        "slug":  "camavinga",
+        "ok":  true,
+        "file":  "Ofrenda_de_la_Liga_y_la_Champions-13-L.Millán_(52109790215)_(cropped).jpg",
+        "license":  "CC BY 2.0",
+        "artist":  "Fotografías Archimadrid.es",
+        "source":  "https://commons.wikimedia.org/wiki/File:Ofrenda_de_la_Liga_y_la_Champions-13-L.Mill%C3%A1n_(52109790215)_(cropped).jpg"
+    },
+    {
+        "slug":  "valverde",
+        "ok":  true,
+        "file":  "Federico_Valverde_2021_(cropped).jpg",
+        "license":  "CC BY 3.0",
+        "artist":  "Real Madrid",
+        "source":  "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg"
+    },
+    {
+        "slug":  "tchouameni",
+        "ok":  true,
+        "file":  "Aurelien_Tchouameni_France_v_Senegal_16_June_2026-447_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Aurelien_Tchouameni_France_v_Senegal_16_June_2026-447_(cropped).jpg"
+    },
+    {
+        "slug":  "guler",
+        "ok":  true,
+        "file":  "Arda_Güler_2025_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "LawEnthusiast",
+        "source":  "https://commons.wikimedia.org/wiki/File:Arda_G%C3%BCler_2025_(cropped).jpg"
+    },
+    {
+        "slug":  "bernardo",
+        "ok":  true,
+        "file":  "Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg"
+    },
+    {
+        "slug":  "thiago",
+        "ok":  false,
+        "why":  "no image found"
+    },
+    {
+        "slug":  "vinicius",
+        "ok":  true,
+        "file":  "Vinícius_Júnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg"
+    },
+    {
+        "slug":  "endrick",
+        "ok":  true,
+        "file":  "Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "YantsImages",
+        "source":  "https://commons.wikimedia.org/wiki/File:Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg"
+    },
+    {
+        "slug":  "mbappe",
+        "ok":  true,
+        "file":  "Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
+    },
+    {
+        "slug":  "rodrygo",
+        "ok":  true,
+        "file":  "Rodrygo_2023_(cropped).jpg",
+        "license":  "CC BY-SA 2.0",
+        "artist":  "Junta de Andalucía",
+        "source":  "https://commons.wikimedia.org/wiki/File:Rodrygo_2023_(cropped).jpg"
+    },
+    {
+        "slug":  "espi",
+        "ok":  false,
+        "why":  "no image found"
+    },
+    {
+        "slug":  "brahim",
+        "ok":  true,
+        "file":  "Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_(cropped_3-4).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Brahim_Diaz_Morocco_v_Norway_7_June_2026-36_(cropped_3-4).jpg"
+    },
+    {
+        "slug":  "diomande",
+        "ok":  true,
+        "file":  "Yan_Diomande_Cote_D\u0027Ivoire_v_Ecuador_14_June_2026-17_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bryan Berlin",
+        "source":  "https://commons.wikimedia.org/wiki/File:Yan_Diomande_Cote_D%27Ivoire_v_Ecuador_14_June_2026-17_(cropped).jpg"
+    }
+]

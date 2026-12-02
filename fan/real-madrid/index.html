@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Реал Мадрид 2026/27 — состав и мой тир-лист</title>
+<meta name="description" content="Неофициальный фан-сайт: состав «Реала» на сезон 2026/27, 3D-карточки игроков, свой тир-лист и мем-зона.">
+<meta name="theme-color" content="#07060f">
+<style>
+:root{--bg:#07060f;--panel:#110f1f;--line:#26223d;--gold:#f5c542;--gold2:#ffe9a3;--violet:#7b5cff;--txt:#f4f1ff;--mut:#9a93b8;
+  --S:#f5c542;--A:#ff6b8b;--B:#7b5cff;--C:#3ec7ff;--D:#7d8597}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;line-height:1.45}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.gold{background:linear-gradient(100deg,#b8860b 0%,var(--gold) 25%,var(--gold2) 45%,var(--gold) 60%,#b8860b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldflow 5s linear infinite}
+@keyframes goldflow{to{background-position:-250% 0}}
+
+/* ===== Заставка ===== */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+#intro.gone{clip-path:inset(0 0 100% 0)}
+#intro svg{width:min(86vw,520px)}
+#intro text{font:900 64px Inter,system-ui,sans-serif;letter-spacing:6px;fill:transparent;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease forwards,fillin .6s 1.4s forwards}
+#intro text.t2{font-size:30px;letter-spacing:12px;animation-delay:.4s,1.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill:var(--gold)}}
+.crown{transform-origin:center;animation:crownin .9s cubic-bezier(.2,1.4,.4,1) forwards;opacity:0}
+@keyframes crownin{from{opacity:0;transform:translateY(-30px) scale(.6)}to{opacity:1;transform:none}}
+
+/* ===== Фон ===== */
+#sparks{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(245,197,66,.13),transparent 65%);transform:translate(-50%,-50%);left:-400px;top:-400px;transition:opacity .3s}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--violet),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+main,header,footer{position:relative;z-index:2}
+
+/* ===== Шапка ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(7,6,15,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;letter-spacing:2px;display:flex;gap:8px;align-items:center}
+.logo svg{width:24px;height:24px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;margin-left:14px}
+nav a:hover{color:var(--gold)}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:40px 0 30px}
+.hero .ring{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:1px solid rgba(245,197,66,.25);animation:spin 40s linear infinite}
+.hero .ring:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+.hero .ring.r2{width:380px;height:380px;margin:-190px 0 0 -190px;border-color:rgba(123,92,255,.3);animation-duration:26s;animation-direction:reverse}
+.hero .ring.r2:after{background:var(--violet);box-shadow:0 0 18px var(--violet)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{display:inline-block;font-size:12px;letter-spacing:4px;color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(17,15,31,.7)}
+.hero h1{font-size:clamp(46px,13vw,120px);line-height:.92;font-weight:900;letter-spacing:-2px;margin:18px 0 10px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.ready .hero h1 .ln span{transform:none}
+.ready .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero p.sub{color:var(--mut);max-width:520px;margin:0 auto;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:28px auto 0}
+.stat{background:rgba(17,15,31,.75);border:1px solid var(--line);border-radius:18px;padding:14px 8px}
+.stat b{display:block;font-size:30px;font-weight:900}
+.stat small{color:var(--mut);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.cta{display:inline-flex;gap:10px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.g{background:linear-gradient(135deg,var(--gold),#ffb300);color:#1a1300;box-shadow:0 12px 40px -12px rgba(245,197,66,.8)}
+.btn.o{border:1px solid var(--line);color:var(--txt);background:rgba(17,15,31,.7)}
+.scrolldown{margin-top:26px;color:var(--mut);font-size:12px;letter-spacing:3px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* ===== Бегущая строка ===== */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--panel);padding:14px 0}
+.marq .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marq span{font-weight:900;font-size:22px;letter-spacing:1px;padding:0 18px;white-space:nowrap;color:#2c2747;-webkit-text-stroke:1px #4a4370}
+.marq span.hl{color:var(--gold);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== Секции ===== */
+section{padding:64px 0}
+h2{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:-1px;line-height:1}
+.lead{color:var(--mut);margin-top:10px;max-width:600px}
+.rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Фильтры ===== */
+.tabs{display:flex;gap:8px;margin-top:22px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px;color:var(--mut);transition:color .3s}
+.tab.on{color:#1a1300;border-color:transparent}
+.tab .pill{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--gold),#ffb300);z-index:-1;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.tab.on .pill{transform:scale(1)}
+.tab{z-index:0;isolation:isolate}
+
+/* ===== Карточки ===== */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{perspective:1000px;aspect-ratio:3/4.3;position:relative}
+.card.hide{display:none}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);background:var(--panel)}
+.front img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.04);transition:transform .6s}
+.card:hover .front img{transform:scale(1.1)}
+.front .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,6,15,.95) 92%)}
+.front .holo{position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--hx,50%) var(--hy,30%),rgba(255,233,163,.55),transparent 45%),linear-gradient(115deg,transparent 30%,rgba(123,92,255,.35) 45%,rgba(62,199,255,.3) 55%,transparent 70%)}
+.card:hover .front .holo{opacity:1}
+.num{position:absolute;top:8px;right:12px;font-weight:900;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(245,197,66,.9);text-shadow:0 0 18px rgba(245,197,66,.25)}
+.info{position:absolute;left:12px;right:12px;bottom:12px}
+.info .pos{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.info .nm{font-weight:900;font-size:17px;line-height:1.1;margin-top:2px}
+.tierbadge{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#120d00;transform:scale(0) rotate(-30deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tierbadge.on{transform:none}
+.avatar{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2a2350,#0f0c1d 70%)}
+.avatar b{font-size:64px;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.back{transform:rotateY(180deg);padding:14px;display:flex;flex-direction:column;background:linear-gradient(160deg,#1b1733,#0e0c1a)}
+.back .bn{font-weight:900;font-size:18px;line-height:1.1}
+.back .bp{color:var(--mut);font-size:12px;margin-top:2px}
+.back .lbl{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-top:12px}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.tiers button{aspect-ratio:1;border-radius:10px;font-weight:900;font-size:15px;border:1px solid var(--line);background:#16132a;transition:transform .2s}
+.tiers button:active{transform:scale(.88)}
+.meme{margin-top:10px;flex:1;min-height:0;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--mut);font-size:11px;text-align:center;padding:6px}
+.meme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.back .row{display:flex;gap:6px;margin-top:8px}
+.back .row button,.back .row label{flex:1;font-size:11px;font-weight:700;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:#16132a;text-align:center;cursor:pointer}
+.hint{color:var(--mut);font-size:12px;margin-top:10px}
+
+/* ===== Тир-лист ===== */
+.tl{margin-top:24px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
+.tr{display:flex;min-height:76px;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tl .lab{flex:none;width:64px;display:grid;place-items:center;font-weight:900;font-size:30px;color:#120d00}
+.drop{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;transition:background .25s}
+.drop.over{background:rgba(245,197,66,.08)}
+.chip{width:54px;height:54px;border-radius:12px;overflow:hidden;position:relative;border:2px solid transparent;animation:pop .45s cubic-bezier(.3,1.6,.5,1);cursor:grab;flex:none;background:#1b1733}
+.chip img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.chip i{position:absolute;bottom:0;left:0;right:0;font-style:normal;font-size:9px;font-weight:800;text-align:center;background:rgba(7,6,15,.8);line-height:1.5}
+.chip .av{width:100%;height:100%;display:grid;place-items:center;font-weight:900;color:var(--gold)}
+.chip.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,66,.35);transform:translateY(-3px)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.pool{margin-top:12px;border:1px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;min-height:76px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== Конфетти ===== */
+#confetti{position:fixed;inset:0;z-index:95;pointer-events:none}
+
+/* ===== Подвал ===== */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mut);font-size:12px}
+footer h3{color:var(--txt);font-size:14px;margin-bottom:8px}
+.credits{columns:1;gap:20px}
+@media(min-width:700px){.credits{columns:2}}
+.credits li{list-style:none;margin-bottom:4px;break-inside:avoid}
+.credits a{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:#1b1733;border:1px solid var(--gold);color:var(--txt);padding:10px 18px;border-radius:12px;z-index:96;font-weight:700;font-size:14px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .ln span{transform:none}
+  #intro{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Заставка -->
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 520 260">
+    <g class="crown"><path d="M200 70 L220 30 L245 60 L260 20 L275 60 L300 30 L320 70 Z" fill="none" stroke="#f5c542" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="220" cy="30" r="4" fill="#f5c542"/><circle cx="260" cy="20" r="4" fill="#f5c542"/><circle cx="300" cy="30" r="4" fill="#f5c542"/></g>
+    <text x="260" y="160" text-anchor="middle">HALA MADRID</text>
+    <text class="t2" x="260" y="210" text-anchor="middle">2026 / 27</text>
+  </svg>
+</div>
+
+<canvas id="sparks"></canvas>
+<canvas id="confetti"></canvas>
+<div class="glow" id="glow"></div>
+<div id="bar"></div>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="#f5c542" aria-hidden="true"><path d="M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4z"/></svg><span class="gold">MADRID</span></div>
+    <nav><a href="#squad">Состав</a><a href="#tier">Тир-лист</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="ring"></div><div class="ring r2"></div>
+  <div class="wrap" style="position:relative">
+    <span class="kicker">НЕОФИЦИАЛЬНЫЙ ФАН-САЙТ</span>
+    <h1><span class="ln"><span class="gold">REAL</span></span><span class="ln"><span>MADRID</span></span></h1>
+    <p class="sub">Состав на сезон 2026/27 по официальному списку номеров клуба. Переворачивай карточки, ставь игрокам ранги и собирай свой тир-лист.</p>
+    <div class="stats">
+      <div class="stat"><b class="cnt" data-to="26">0</b><small>игроков</small></div>
+      <div class="stat"><b class="cnt" data-to="2">0</b><small>вратаря</small></div>
+      <div class="stat"><b class="cnt" data-to="7">0</b><small>нападающих</small></div>
+    </div>
+    <div class="cta">
+      <a class="btn g" href="#squad">Смотреть состав</a>
+      <a class="btn o" href="#tier">Мой тир-лист</a>
+    </div>
+    <div class="scrolldown">ЛИСТАЙ ↓</div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<section id="squad">
+  <div class="wrap">
+    <h2 class="rv">Состав <span class="gold">2026/27</span></h2>
+    <p class="lead rv">Нажми на карточку, чтобы перевернуть её: там можно поставить ранг и загрузить свой мем про игрока.</p>
+    <div class="tabs rv" id="tabs">
+      <button class="tab on" data-f="all"><span class="pill"></span>Все</button>
+      <button class="tab" data-f="GK"><span class="pill"></span>Вратари</button>
+      <button class="tab" data-f="DF"><span class="pill"></span>Защитники</button>
+      <button class="tab" data-f="MF"><span class="pill"></span>Полузащитники</button>
+      <button class="tab" data-f="FW"><span class="pill"></span>Нападающие</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="tier">
+  <div class="wrap">
+    <h2 class="rv">Мой <span class="gold">тир-лист</span></h2>
+    <p class="lead rv">Нажми на игрока снизу, потом на строку S, A, B, C или D. На компьютере можно перетаскивать. Всё сохраняется в твоём браузере.</p>
+    <div class="tl rv" id="tl"></div>
+    <div class="pool rv" id="pool" data-tier=""></div>
+    <div class="tools rv">
+      <button class="btn g" id="savePng">Скачать картинкой</button>
+      <button class="btn o" id="reset">Сбросить</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--txt)">Неофициальный фан-сайт.</b> Не связан с ФК «Реал Мадрид». Состав и номера — по официальному списку клуба на сезон 2026/27 (realmadrid.com, 10.08.2026). Мемы, которые ты загружаешь, остаются только в твоём браузере и никуда не отправляются.</p>
+    <h3 style="margin-top:20px">Фото игроков</h3>
+    <p>Фотографии с Wikimedia Commons, под свободными лицензиями:</p>
+    <ul class="credits" id="credits" style="margin-top:10px"></ul>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Состав — официальный список номеров на сезон 2026/27
+var P = [
+ {n:1,s:'courtois',name:'Тибо Куртуа',p:'GK'},{n:13,s:'lunin',name:'Андрей Лунин',p:'GK'},
+ {n:2,s:'asencio',name:'Рауль Асенсио',p:'DF'},{n:3,s:'militao',name:'Эдер Милитао',p:'DF'},
+ {n:4,s:'huijsen',name:'Дин Хёйсен',p:'DF'},{n:12,s:'trent',name:'Трент Александер-Арнольд',p:'DF'},
+ {n:16,s:'konate',name:'Ибраима Конате',p:'DF'},{n:17,s:'cucurella',name:'Марк Кукурелья',p:'DF'},
+ {n:18,s:'carreras',name:'Альваро Каррерас',p:'DF'},{n:22,s:'rudiger',name:'Антонио Рюдигер',p:'DF'},
+ {n:23,s:'mendy',name:'Ферлан Менди',p:'DF'},{n:24,s:'dumfries',name:'Дензел Дюмфрис',p:'DF'},
+ {n:5,s:'bellingham',name:'Джуд Беллингем',p:'MF'},{n:6,s:'camavinga',name:'Эдуардо Камавинга',p:'MF'},
+ {n:8,s:'valverde',name:'Федерико Вальверде',p:'MF'},{n:14,s:'tchouameni',name:'Орельен Тчуамени',p:'MF'},
+ {n:15,s:'guler',name:'Арда Гюлер',p:'MF'},{n:20,s:'bernardo',name:'Бернарду Силва',p:'MF'},
+ {n:27,s:'thiago',name:'Тьяго Питарч',p:'MF'},
+ {n:7,s:'vinicius',name:'Винисиус Жуниор',p:'FW'},{n:9,s:'endrick',name:'Эндрик',p:'FW'},
+ {n:10,s:'mbappe',name:'Килиан Мбаппе',p:'FW'},{n:11,s:'rodrygo',name:'Родриго',p:'FW'},
+ {n:19,s:'espi',name:'Карлос Эспи',p:'FW'},{n:21,s:'brahim',name:'Брагим Диас',p:'FW'},
+ {n:25,s:'diomande',name:'Ян Диоманде',p:'FW'}
+];
+var NOPHOTO = {asencio:1,thiago:1,espi:1};
+var POS = {GK:'Вратарь',DF:'Защитник',MF:'Полузащитник',FW:'Нападающий'};
+var TIERS = ['S','A','B','C','D'];
+var TCOL = {S:'var(--S)',A:'var(--A)',B:'var(--B)',C:'var(--C)',D:'var(--D)'};
+function img(s){ return 'img/' + s + '.jpg'; }
+function initials(name){ return name.split(' ').map(function(w){return w[0];}).slice(0,2).join(''); }
+function $(q,r){ return (r||document).querySelector(q); }
+function $$(q,r){ return [].slice.call((r||document).querySelectorAll(q)); }
+
+// Хранилище
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
+var rank = load('rm_rank', {});
+
+function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');},2200); }
+
+// ===== Заставка =====
+function startPage(){ document.documentElement.classList.add('ready'); countAll(); }
+if (REDUCE){ startPage(); }
+else { setTimeout(function(){ $('#intro').classList.add('gone'); startPage(); setTimeout(function(){ $('#intro').remove(); },1100); }, 2300); }
+
+// ===== Бегущая строка =====
+var mq = P.map(function(p,i){ return '<span'+(i%4===0?' class="hl"':'')+'>'+p.n+' · '+p.name.toUpperCase()+'</span>'; }).join('');
+$('#marq').innerHTML = mq + mq;
+
+// ===== Карточки =====
+var grid = $('#grid');
+P.forEach(function(p){
+  var c = document.createElement('div');
+  c.className = 'card rv'; c.dataset.p = p.p; c.dataset.s = p.s;
+  var face = NOPHOTO[p.s]
+    ? '<div class="avatar"><b>'+initials(p.name)+'</b></div>'
+    : '<img src="'+img(p.s)+'" alt="'+p.name+'" loading="lazy">';
+  c.innerHTML =
+    '<div class="flip">'+
+      '<div class="face front">'+face+'<div class="shade"></div><div class="holo"></div>'+
+        '<div class="num">'+p.n+'</div><div class="tierbadge"></div>'+
+        '<div class="info"><div class="pos">'+POS[p.p]+'</div><div class="nm">'+p.name+'</div></div></div>'+
+      '<div class="face back">'+
+        '<div class="bn">'+p.name+'</div><div class="bp">№'+p.n+' · '+POS[p.p]+'</div>'+
+        '<div class="lbl">ТВОЙ РАНГ</div>'+
+        '<div class="tiers">'+TIERS.map(function(t){return '<button data-t="'+t+'" style="color:'+TCOL[t]+'">'+t+'</button>';}).join('')+'</div>'+
+        '<div class="lbl">МЕМ ПРО ИГРОКА</div>'+
+        '<div class="meme">Загрузи свой мем</div>'+
+        '<div class="row"><label>Загрузить<input type="file" accept="image/*" hidden></label><button data-act="del">Убрать</button></div>'+
+      '</div>'+
+    '</div>';
+  grid.appendChild(c);
+});
+
+function paintBadge(s){
+  var b = $('.card[data-s="'+s+'"] .tierbadge'); if(!b) return;
+  var t = rank[s];
+  if (t){ b.textContent=t; b.style.background=TCOL[t]; b.classList.add('on'); } else { b.classList.remove('on'); }
+  $$('.card[data-s="'+s+'"] .tiers button').forEach(function(btn){
+    var on = btn.dataset.t===t; btn.style.background = on ? TCOL[btn.dataset.t] : ''; btn.style.color = on ? '#120d00' : TCOL[btn.dataset.t];
+  });
+}
+
+grid.addEventListener('click', function(e){
+  var card = e.target.closest('.card'); if(!card) return;
+  var tb = e.target.closest('.tiers button');
+  if (tb){ e.stopPropagation(); setRank(card.dataset.s, rank[card.dataset.s]===tb.dataset.t ? '' : tb.dataset.t, tb); return; }
+  if (e.target.closest('[data-act="del"]')){ setMeme(card.dataset.s, null); toast('Мем убран'); return; }
+  if (e.target.closest('label') || e.target.tagName==='INPUT') return;
+  card.classList.toggle('flipped');
+});
+grid.addEventListener('change', function(e){
+  if (e.target.type!=='file' || !e.target.files[0]) return;
+  var s = e.target.closest('.card').dataset.s, f = e.target.files[0];
+  var fr = new FileReader();
+  fr.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var k = Math.min(1, 520/Math.max(im.width,im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width*k); cv.height = Math.round(im.height*k);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      setMeme(s, cv.toDataURL('image/jpeg',.82));
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(f); e.target.value='';
+});
+function setMeme(s, data){
+  var box = $('.card[data-s="'+s+'"] .meme');
+  if (data){
+    if (!save('rm_meme_'+s, data)){ toast('Мем слишком большой для памяти браузера'); }
+    else toast('Мем сохранён 😂');
+    box.innerHTML = '<img src="'+data+'" alt="Мем">';
+  } else { try{ localStorage.removeItem('rm_meme_'+s); }catch(e){} box.textContent='Загрузи свой мем'; }
+}
+P.forEach(function(p){ var m = load('rm_meme_'+p.s, null); if(m) $('.card[data-s="'+p.s+'"] .meme').innerHTML='<img src="'+m+'" alt="Мем">'; });
+
+// Голографический блик за пальцем/мышью
+if (!REDUCE){
+  grid.addEventListener('pointermove', function(e){
+    var card = e.target.closest('.card'); if(!card || card.classList.contains('flipped')) return;
+    var r = card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    card.querySelector('.flip').style.transform = e.pointerType==='mouse' ? 'rotateX('+((.5-y)*14)+'deg) rotateY('+((x-.5)*16)+'deg)' : '';
+    card.style.setProperty('--hx', (x*100)+'%'); card.style.setProperty('--hy', (y*100)+'%');
+  });
+  grid.addEventListener('pointerout', function(e){
+    var card = e.target.closest('.card'); if(card && !card.contains(e.relatedTarget)) card.querySelector('.flip').style.transform='';
+  });
+}
+
+// ===== Фильтр с анимацией перестройки (FLIP) =====
+$('#tabs').addEventListener('click', function(e){
+  var t = e.target.closest('.tab'); if(!t) return;
+  $$('.tab').forEach(function(x){ x.classList.toggle('on', x===t); });
+  var f = t.dataset.f, cards = $$('.card'), first = new Map();
+  cards.forEach(function(c){ if(!c.classList.contains('hide')) first.set(c, c.getBoundingClientRect()); });
+  cards.forEach(function(c){ c.classList.toggle('hide', f!=='all' && c.dataset.p!==f); });
+  if (REDUCE) return;
+  cards.forEach(function(c,i){
+    if (c.classList.contains('hide')) return;
+    var a = first.get(c), b = c.getBoundingClientRect();
+    if (a){ c.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.3,1.2,.4,1)'}); }
+    else { c.animate([{opacity:0,transform:'scale(.6) rotate(-6deg)'},{opacity:1,transform:'none'}],{duration:500,delay:i*25,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'}); }
+  });
+});
+
+// ===== Тир-лист =====
+var tl = $('#tl'), pool = $('#pool'), selected = null;
+TIERS.forEach(function(t){
+  var row = document.createElement('div'); row.className='tr';
+  row.innerHTML = '<div class="lab" style="background:'+TCOL[t]+'">'+t+'</div><div class="drop" data-tier="'+t+'"></div>';
+  tl.appendChild(row);
+});
+function chip(p){
+  var d = document.createElement('div'); d.className='chip'; d.draggable=true; d.dataset.s=p.s; d.title=p.name;
+  d.innerHTML = (NOPHOTO[p.s] ? '<div class="av">'+p.n+'</div>' : '<img src="'+img(p.s)+'" alt="'+p.name+'" draggable="false">') + '<i>'+p.name.split(' ').pop()+'</i>';
+  return d;
+}
+function renderTier(){
+  $$('.drop').forEach(function(d){ d.innerHTML=''; }); pool.innerHTML='';
+  P.forEach(function(p){
+    var t = rank[p.s], host = t ? $('.drop[data-tier="'+t+'"]') : pool;
+    host.appendChild(chip(p)); paintBadge(p.s);
+  });
+}
+function setRank(s, t, fromEl){
+  if (t) rank[s]=t; else delete rank[s];
+  save('rm_rank', rank); renderTier(); selected=null;
+  var p = P.filter(function(x){return x.s===s;})[0];
+  if (t){ toast(p.name+' → '+t); if (t==='S') burst(fromEl); }
+}
+function pickTarget(el){ return el.closest('.drop') || el.closest('#pool'); }
+document.addEventListener('click', function(e){
+  var c = e.target.closest('.chip');
+  if (c){ $$('.chip.sel').forEach(function(x){x.classList.remove('sel');}); if(selected===c.dataset.s){ selected=null; return; } selected=c.dataset.s; c.classList.add('sel'); return; }
+  var tgt = pickTarget(e.target);
+  if (tgt && selected){ setRank(selected, tgt.dataset.tier || '', tgt); }
+});
+document.addEventListener('dragstart', function(e){ var c=e.target.closest&&e.target.closest('.chip'); if(c){ e.dataTransfer.setData('text/plain', c.dataset.s); } });
+document.addEventListener('dragover', function(e){ var t=pickTarget(e.target); if(t){ e.preventDefault(); t.classList.add('over'); } });
+document.addEventListener('dragleave', function(e){ var t=pickTarget(e.target); if(t) t.classList.remove('over'); });
+document.addEventListener('drop', function(e){ var t=pickTarget(e.target); if(!t) return; e.preventDefault(); t.classList.remove('over'); var s=e.dataTransfer.getData('text/plain'); if(s) setRank(s, t.dataset.tier||'', t); });
+$('#reset').addEventListener('click', function(){ rank={}; save('rm_rank',rank); renderTier(); toast('Тир-лист сброшен'); });
+renderTier();
+
+// ===== Скачать тир-лист картинкой =====
+$('#savePng').addEventListener('click', function(){
+  var W=1080, rowH=150, pad=40, H=pad*2+110+rowH*TIERS.length;
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d');
+  g.fillStyle='#07060f'; g.fillRect(0,0,W,H);
+  var gr=g.createLinearGradient(0,0,W,0); gr.addColorStop(0,'#b8860b'); gr.addColorStop(.5,'#ffe9a3'); gr.addColorStop(1,'#b8860b');
+  g.fillStyle=gr; g.font='900 58px Inter, system-ui, sans-serif'; g.fillText('МОЙ ТИР-ЛИСТ РЕАЛА 2026/27',pad,pad+60);
+  var cols={S:'#f5c542',A:'#ff6b8b',B:'#7b5cff',C:'#3ec7ff',D:'#7d8597'}, loads=[];
+  TIERS.forEach(function(t,i){
+    var y=pad+110+i*rowH;
+    g.fillStyle=cols[t]; g.fillRect(pad,y,110,rowH-10);
+    g.fillStyle='#120d00'; g.font='900 64px Inter, system-ui, sans-serif'; g.textAlign='center'; g.fillText(t,pad+55,y+rowH/2+18); g.textAlign='left';
+    g.fillStyle='#110f1f'; g.fillRect(pad+120,y,W-pad*2-120,rowH-10);
+    var list=P.filter(function(p){return rank[p.s]===t;});
+    list.forEach(function(p,j){
+      var x=pad+130+j*(rowH-14), size=rowH-28; if (x+size>W-pad) return;
+      if (NOPHOTO[p.s]){ g.fillStyle='#2a2350'; g.fillRect(x,y+9,size,size); g.fillStyle='#f5c542'; g.font='900 44px Inter, system-ui, sans-serif'; g.textAlign='center'; g.fillText(p.n,x+size/2,y+9+size/2+16); g.textAlign='left'; return; }
+      loads.push(new Promise(function(res){ var im=new Image(); im.onload=function(){
+        var r=Math.min(im.width,im.height); g.drawImage(im,(im.width-r)/2,0,r,r,x,y+9,size,size); res(); }; im.onerror=res; im.src=img(p.s); }));
+    });
+  });
+  Promise.all(loads).then(function(){
+    g.fillStyle='#6f6890'; g.font='600 20px Inter, system-ui, sans-serif'; g.fillText('Фото: Wikimedia Commons (CC). Неофициальный фан-сайт.',pad,H-14);
+    var a=document.createElement('a'); a.download='real-madrid-tierlist.png'; a.href=cv.toDataURL('image/png'); a.click();
+    toast('Картинка сохранена'); burst($('#savePng'));
+  });
+});
+
+// ===== Появление при прокрутке =====
+if ('IntersectionObserver' in window && !REDUCE){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); },{threshold:.12});
+  $$('.rv').forEach(function(el,i){ if(el.classList.contains('card')) el.style.transitionDelay=((i%4)*70)+'ms'; io.observe(el); });
+} else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+// ===== Счётчики =====
+function countAll(){
+  $$('.cnt').forEach(function(el){
+    var to=+el.dataset.to; if(REDUCE){ el.textContent=to; return; }
+    var t0=null; (function st(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1300); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(st); })(performance.now());
+  });
+}
+
+// ===== Прогресс и свечение за курсором =====
+var bar=$('#bar'), glow=$('#glow');
+addEventListener('scroll', function(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; }, {passive:true});
+if (!REDUCE && matchMedia('(hover: hover)').matches){ addEventListener('pointermove', function(e){ glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'; }, {passive:true}); }
+
+// ===== Золотые искры на фоне =====
+var sc=$('#sparks'), sx=sc.getContext('2d'), sp=[], dpr=Math.min(2,devicePixelRatio||1);
+function sizeS(){ sc.width=innerWidth*dpr; sc.height=innerHeight*dpr; sc.style.width=innerWidth+'px'; sc.style.height=innerHeight+'px'; }
+sizeS(); addEventListener('resize', sizeS);
+var NS = innerWidth<600 ? 38 : 70;
+for (var i=0;i<NS;i++) sp.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.25+.05,a:Math.random()*Math.PI*2});
+function tickS(){
+  sx.clearRect(0,0,sc.width,sc.height);
+  sp.forEach(function(p){
+    p.y -= p.v/innerHeight*3; p.a += .02; if (p.y<-.02){ p.y=1.02; p.x=Math.random(); }
+    var al=.35+.35*Math.sin(p.a);
+    sx.beginPath(); sx.arc((p.x+Math.sin(p.a)*.004)*sc.width, p.y*sc.height, p.r*dpr, 0, 7);
+    sx.fillStyle='rgba(245,197,66,'+al+')'; sx.shadowBlur=8*dpr; sx.shadowColor='#f5c542'; sx.fill();
+  });
+  requestAnimationFrame(tickS);
+}
+if (!REDUCE) tickS();
+
+// ===== Конфетти =====
+var cf=$('#confetti'), cx=cf.getContext('2d'), parts=[], running=false;
+function sizeC(){ cf.width=innerWidth*dpr; cf.height=innerHeight*dpr; cf.style.width=innerWidth+'px'; cf.style.height=innerHeight+'px'; }
+sizeC(); addEventListener('resize', sizeC);
+function burst(el){
+  if (REDUCE) return;
+  var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : {left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  var ox=(r.left+r.width/2)*dpr, oy=(r.top+r.height/2)*dpr, cols=['#f5c542','#ffe9a3','#ffffff','#7b5cff','#ff6b8b'];
+  for (var i=0;i<90;i++){ var a=Math.random()*Math.PI*2, s=(Math.random()*9+4)*dpr;
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6*dpr,w:(Math.random()*6+4)*dpr,h:(Math.random()*10+6)*dpr,rot:Math.random()*6,vr:Math.random()*.3-.15,c:cols[i%cols.length],life:90+Math.random()*40}); }
+  if (!running){ running=true; requestAnimationFrame(tickC); }
+}
+function tickC(){
+  cx.clearRect(0,0,cf.width,cf.height);
+  parts = parts.filter(function(p){ return p.life-- > 0 && p.y < cf.height+40; });
+  parts.forEach(function(p){ p.vy+=.35*dpr; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.globalAlpha=Math.min(1,p.life/40); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+  if (parts.length) requestAnimationFrame(tickC); else { running=false; cx.clearRect(0,0,cf.width,cf.height); }
+}
+
+// ===== Авторы фото =====
+fetch('img/credits.json').then(function(r){ return r.json(); }).then(function(list){
+  var byS={}; P.forEach(function(p){ byS[p.s]=p.name; });
+  $('#credits').innerHTML = list.filter(function(c){return c.ok;}).map(function(c){
+    var who = (c.artist||'').replace(/[<>]/g,'');
+    return '<li>'+byS[c.slug]+': <a href="'+c.source+'" target="_blank" rel="noopener">'+who+'</a>, '+c.license+'</li>';
+  }).join('');
+}).catch(function(){ $('#credits').innerHTML='<li>Авторы и лицензии — на странице каждого файла на commons.wikimedia.org</li>'; });
+})();
+</script>
+</body>
+</html>
