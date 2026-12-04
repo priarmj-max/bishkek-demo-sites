@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шоро — вкусы и состав | неофициальный концепт</title>
+<meta name="description" content="Неофициальный концепт-проект: напитки Шоро, их состав и пищевая ценность по данным shoro.kg. Листай вкусы, и вся страница меняет цвет.">
+<meta name="theme-color" content="#0d0a10">
+<style>
+:root{--c1:#b3202a;--c2:#ff5a4d;--c3:#33080d;--ink:#fff8f0;--mut:rgba(255,248,240,.72);--panel:rgba(255,255,255,.09);--line:rgba(255,255,255,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0d0a10;color:var(--ink);font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;line-height:1.45}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img{display:block}
+
+/* фон: два слоя, плавная смена цвета */
+.bgwrap{position:fixed;inset:0;z-index:0;background:#0d0a10}
+.bg{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.bg.on{opacity:1}
+.bgwrap:after{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 50% 44%,rgba(255,255,255,.28),transparent 70%)}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+header,main,section,footer{position:relative;z-index:2}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+
+/* заставка */
+#intro{position:fixed;inset:0;z-index:100;background:#0d0a10;display:grid;place-items:center;transition:opacity .8s .1s,visibility .8s .1s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro img{height:min(60vh,420px);width:auto;clip-path:inset(100% 0 0 0);animation:rise 1.7s cubic-bezier(.5,0,.2,1) forwards;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+@keyframes rise{to{clip-path:inset(0 0 0 0)}}
+#intro p{position:absolute;bottom:9vh;letter-spacing:8px;font-size:13px;color:var(--mut)}
+
+/* шапка */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(0,0,0,.16);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:900;letter-spacing:4px;font-size:20px}
+header nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--mut)}
+header nav a{text-decoration:none}header nav a:hover{color:#fff}
+.tag{font-size:11px;letter-spacing:1.6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:rgba(0,0,0,.15)}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+
+/* HERO для ПК */
+.hero{min-height:calc(100vh - 58px);display:grid;grid-template-columns:minmax(260px,1fr) minmax(380px,1.15fr) minmax(250px,.95fr);gap:24px;align-items:center;padding-top:8px}
+.left .kind{display:inline-block;font-size:12px;letter-spacing:3px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.left h1{font-size:clamp(42px,4.6vw,78px);line-height:.95;font-weight:900;letter-spacing:-1.5px;margin:16px 0 14px;white-space:nowrap}
+.left .d{color:var(--mut);max-width:430px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:400px;margin-top:22px}
+.stat{padding:12px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.stat small{font-size:11px;letter-spacing:1.6px;color:var(--mut);text-transform:uppercase}
+.sub100{margin-top:8px;font-size:12px;letter-spacing:1.5px;color:var(--mut)}
+
+.stage{position:relative;height:min(74vh,720px);min-height:460px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.bigname{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(90px,13vw,230px);letter-spacing:-3px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.3);white-space:nowrap;pointer-events:none;text-transform:uppercase}
+.bottle{position:absolute;left:50%;top:50%;height:94%;transform:translate(-50%,-50%);perspective:900px}
+.bottle img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 40px 36px rgba(0,0,0,.42));animation:bob 6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes bob{50%{transform:translateY(-14px) rotate(1.2deg)}}
+.ing{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;will-change:transform}
+.ing .ph{width:clamp(72px,7.4vw,112px);height:clamp(72px,7.4vw,112px);border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 18px 36px rgba(0,0,0,.35);animation:fl 6.5s ease-in-out infinite;background:#222}
+.ing .ph img{width:100%;height:100%;object-fit:cover}
+.ing small{font-size:12px;font-weight:800;letter-spacing:.4px;background:rgba(0,0,0,.42);padding:3px 11px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(4deg)}}
+.arrow{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:26px;display:grid;place-items:center;z-index:5;transform:translateY(-50%);transition:background .2s,transform .2s}
+.arrow:hover{background:rgba(0,0,0,.5);transform:translateY(-50%) scale(1.08)}
+.arrow.l{left:-8px}.arrow.r{right:-8px}
+
+.right h3{font-size:12px;letter-spacing:3px;color:var(--mut);font-weight:700;margin-bottom:12px}
+.cl{list-style:none;display:grid;gap:8px}
+.cl li{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;font-size:14px;animation:slidein .6s cubic-bezier(.2,.9,.3,1) backwards}
+.cl li img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.8)}
+.cl li i{font-style:normal;font-size:11px;color:var(--mut);margin-left:auto}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
+
+.switch{grid-column:1/-1;display:flex;justify-content:center;gap:14px;padding:6px 0 26px}
+.sw{position:relative;width:96px;padding:8px 6px 10px;border-radius:22px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s}
+.sw img{height:86px;margin:0 auto;width:auto}
+.sw span{display:block;text-align:center;font-weight:800;font-size:13px;margin-top:6px}
+.sw:hover{transform:translateY(-6px)}
+.sw.on{transform:translateY(-10px) scale(1.1);background:rgba(255,255,255,.22);border-color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+
+/* секции */
+section{padding:70px 0}
+h2{font-size:clamp(30px,4vw,54px);font-weight:900;letter-spacing:-1px;line-height:1.05}
+.sub{color:var(--mut);margin-top:10px;max-width:640px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.cc{border-radius:26px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.cc:hover{transform:translateY(-8px) rotate(-.8deg)}
+.cc .im{aspect-ratio:1;overflow:hidden}
+.cc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.cc:hover .im img{transform:scale(1.12)}
+.cc .tx{padding:14px 16px 16px}
+.cc .tx em{font-style:normal;font-size:11px;letter-spacing:2px;color:var(--mut)}
+.cc .tx b{display:block;font-size:17px;margin-top:2px}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fact{padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.fact b{display:block;font-size:11px;letter-spacing:1.6px;color:var(--mut);font-weight:700;text-transform:uppercase}
+
+.nut{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.ring{padding:26px 14px;text-align:center}
+.ring svg{width:130px;height:130px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:rgba(255,255,255,.18)}
+.ring .pg{stroke:#fff;transition:stroke-dashoffset 1.3s cubic-bezier(.3,.9,.3,1)}
+.ring b{display:block;font-size:34px;font-weight:900;margin-top:-86px;position:relative;height:40px}
+.ring small{display:block;margin-top:46px;font-size:12px;letter-spacing:1.6px;color:var(--mut);text-transform:uppercase}
+
+.cmp{margin-top:28px;padding:26px 30px}
+.row{display:grid;grid-template-columns:58px 100px 1fr 70px;gap:16px;align-items:center;margin:12px 0;cursor:pointer;padding:6px 10px;border-radius:18px;transition:background .25s}
+.row:hover{background:rgba(255,255,255,.08)}
+.row img{height:54px;width:auto;margin:0 auto}
+.row span{font-weight:800;font-size:17px}
+.row .bar{height:16px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;border-radius:999px;background:#fff;transition:width 1.3s cubic-bezier(.3,.9,.3,1)}
+.row.on .bar i{box-shadow:0 0 20px #fff}
+.row em{font-style:normal;font-size:15px;color:var(--mut);text-align:right}
+
+footer{padding:36px 0 50px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+footer p{margin-bottom:10px;max-width:980px}
+footer a{text-decoration:underline}
+.credits{columns:3;gap:30px;margin-top:8px;list-style:none}
+.credits li{margin-bottom:4px;break-inside:avoid}
+
+@media(max-width:1000px){
+ header nav{display:none}
+ .wrap{padding:0 16px}
+ .stage{overflow:hidden}
+ .switch{gap:8px}.sw{width:68px}.sw img{height:64px}
+ .hero{grid-template-columns:1fr;gap:6px;text-align:center}
+ .left .d{margin:0 auto}.stats{margin-left:auto;margin-right:auto}
+ .stage{order:-1;height:min(100vw,520px)}
+ .right{order:3}.cl{max-width:420px;margin:0 auto}
+ .switch{flex-wrap:wrap}
+ .cgrid,.nut{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:44px 70px 1fr 50px;gap:8px}
+ .credits{columns:1}
+}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true"><img src="img/maksym.png" alt=""><p>КОНЦЕПТ</p></div>
+<div class="bgwrap"><div class="bg" id="bgA"></div><div class="bg" id="bgB"></div></div>
+<canvas id="fx"></canvas>
+<div id="bar"></div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">ШОРО</div>
+    <nav><a href="#top">Вкусы</a><a href="#sostav">Состав</a><a href="#nutr">Пищевая ценность</a><a href="#cmp">Сравнить</a></nav>
+    <div class="tag">НЕОФИЦИАЛЬНЫЙ КОНЦЕПТ</div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero" id="hero">
+      <div class="left">
+        <span class="kind" id="kind"></span>
+        <h1 id="name"></h1>
+        <p class="d" id="desc"></p>
+        <div class="stats" id="stats"></div>
+        <div class="sub100">НА 100 Г · ДАННЫЕ SHORO.KG</div>
+      </div>
+
+      <div class="stage" id="stage">
+        <button class="arrow l" id="prev" aria-label="Предыдущий вкус">‹</button>
+        <button class="arrow r" id="next" aria-label="Следующий вкус">›</button>
+        <div class="bigname" id="big"></div>
+        <div class="bottle" id="bottle"></div>
+        <div id="ings"></div>
+      </div>
+
+      <div class="right">
+        <h3>СОСТАВ</h3>
+        <ol class="cl" id="cl"></ol>
+      </div>
+
+      <div class="switch" id="switch"></div>
+    </div>
+  </div>
+
+  <section id="sostav">
+    <div class="wrap">
+      <h2 class="rv">Из чего состоит</h2>
+      <p class="sub rv">Состав взят с официальной страницы напитка на shoro.kg, в том же порядке, как у производителя. Фото ингредиентов настоящие, из свободных источников.</p>
+      <div class="cgrid rv" id="cgrid"></div>
+      <div class="facts rv" id="facts"></div>
+    </div>
+  </section>
+
+  <section id="nutr">
+    <div class="wrap">
+      <h2 class="rv">Пищевая ценность <span style="opacity:.65">на 100 г</span></h2>
+      <div class="nut rv" id="nut"></div>
+    </div>
+  </section>
+
+  <section id="cmp">
+    <div class="wrap">
+      <h2 class="rv">Сравни вкусы</h2>
+      <p class="sub rv">Калорийность на 100 г. Нажми на строку, чтобы открыть напиток.</p>
+      <div class="cmp glass rv" id="cmpbox"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">Это неофициальный концепт-проект, а не сайт компании «Шоро».</b> Сделан для портфолио и вдохновения, не связан с ЗАО «Шоро» и не выдаёт себя за официальный ресурс. Название, логотип и упаковка принадлежат ЗАО «Шоро».</p>
+    <p>Фотографии напитков и данные о составе, пищевой ценности и сроках хранения взяты с официального сайта <a href="https://www.shoro.kg/ru/products/drinks/" target="_blank" rel="noopener">shoro.kg</a> (декабрь 2026). Показаны только напитки, у которых есть полные данные на сайте. Актуальную информацию и заказ ищите у производителя: <a href="https://www.shoro.kg/" target="_blank" rel="noopener">shoro.kg</a>, <a href="https://www.instagram.com/shorokgz/" target="_blank" rel="noopener">Instagram @shorokgz</a>.</p>
+    <p style="margin-top:14px"><b style="color:#fff">Фото ингредиентов</b> (Wikimedia Commons, свободные лицензии):</p>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(q,r){return (r||document).querySelector(q);}
+function $$(q,r){return [].slice.call((r||document).querySelectorAll(q));}
+
+/* Названия ингредиентов по официальному составу + файл фото */
+var ING = {
+ water:'Вода артезианская', milk:'Натуральное коровье молоко', barley:'Ячмень', corn:'Кукуруза', wheat:'Пшеница',
+ oats:'Овсяные хлопья', malt:'Солод (угут)', butter:'Топлёное сливочное масло', flour:'Мука пшеничная', salt:'Соль',
+ yeast:'Дрожжи', cultures:'Чистые культуры молочнокислых бактерий', probiotic:'Пробиотические культуры', co2:'Двуокись углерода'
+};
+var SHORT = {water:'Вода',milk:'Молоко',barley:'Ячмень',corn:'Кукуруза',wheat:'Пшеница',oats:'Овсяные хлопья',malt:'Солод',butter:'Масло',flour:'Мука',salt:'Соль',yeast:'Дрожжи',cultures:'Культуры',probiotic:'Пробиотики',co2:'CO₂'};
+
+/* Данные со страниц shoro.kg */
+var D = [
+ {key:'maksym',name:'Максым',kind:'Напиток из злаков',
+  desc:'Напиток из отборных сортов ячменя, пшеницы и кукурузы (описание на shoro.kg).',
+  c1:'#b3202a',c2:'#ff6a57',c3:'#33080d',
+  comp:['water','barley','corn','wheat','butter','flour','salt','yeast'],
+  fly:['barley','corn','wheat','butter','salt','yeast'],
+  kcal:24,p:0.89,f:0.18,c:5.10,days:30,vit:'B1, B2, PP',min:'K, Ca, Mg, P'},
+ {key:'chalap',name:'Чалап',kind:'Кисломолочный напиток',
+  desc:'Кисломолочный напиток из натурального коровьего молока и чистых культур молочнокислых бактерий (описание на shoro.kg).',
+  c1:'#0a5fb4',c2:'#5cc3ff',c3:'#041d3d',
+  comp:['milk','water','salt','cultures','co2'],
+  fly:['milk','water','salt','cultures','co2'],
+  kcal:29.3,p:1.4,f:1.2,c:2.3,days:60,vit:'A, C, B1, B2',min:'K, Ca, Mg, P, Fe, Zn'},
+ {key:'aralash',name:'Аралаш',kind:'Кисломолочный напиток со злаками',
+  desc:'Кисломолочный напиток со злаками, обогащённый пробиотическими культурами (описание на shoro.kg, линия BIO).',
+  c1:'#6a4c38',c2:'#d9b18a',c3:'#23160e',
+  comp:['water','milk','barley','wheat','corn','butter','flour','salt','cultures','probiotic','yeast'],
+  fly:['milk','barley','corn','probiotic','butter','wheat'],
+  kcal:27.3,p:2.3,f:0.9,c:3.9,days:20,vit:'B1, B2, PP, C',min:'K, Ca, Mg, P, Fe, Zn'},
+ {key:'zharma',name:'Жарма',kind:'Кисломолочный напиток',
+  desc:'Кисломолочный напиток, обогащённый пробиотическими культурами (описание на shoro.kg, линия BIO).',
+  c1:'#1d7a3b',c2:'#8de65f',c3:'#08240f',
+  comp:['water','milk','wheat','corn','oats','salt','cultures','probiotic'],
+  fly:['oats','wheat','corn','milk','probiotic','salt'],
+  kcal:12.2,p:0.9,f:0.1,c:2.2,days:20,vit:'B1, B2, Bc, PP',min:'Ca, Mg, P, K'},
+ {key:'bozo',name:'Бозо',kind:'Традиционный напиток',
+  desc:'Традиционный напиток «Бозо Шоро Жумшак». По данным shoro.kg, массовая доля спирта от 2,5 до 4,5%.',
+  c1:'#c2561a',c2:'#ffb84d',c3:'#3a1704',
+  comp:['water','corn','oats','malt','yeast'],
+  fly:['corn','oats','malt','yeast','water'],
+  kcal:32,p:1.6,f:1.8,c:2.3,days:20,vit:'E, PP, C',min:'Mg, Fe'}
+];
+// позиции пузырей внутри сцены (в процентах)
+var POS = [[2,5],[79,2],[-2,38],[85,36],[3,70],[80,68]];
+function ph(k){ return 'ing/'+k+'.jpg'; }
+function fmt(n){ return String(n).replace('.',','); }
+
+var idx=0, busy=false, bgFlip=false;
+var bt=$('#bottle'), big=$('#big'), ings=$('#ings');
+
+/* ===== Фон: перетекание цвета ===== */
+function setTheme(d){
+ var g='radial-gradient(120% 85% at 50% 0%,'+d.c2+' 0%,'+d.c1+' 46%,'+d.c3+' 100%)';
+ var a=$('#bgA'), b=$('#bgB'); bgFlip=!bgFlip;
+ var on=bgFlip?a:b, off=bgFlip?b:a;
+ on.style.background=g; on.classList.add('on'); off.classList.remove('on');
+ document.querySelector('meta[name=theme-color]').setAttribute('content',d.c3);
+}
+
+/* ===== Бутылка (настоящее фото) ===== */
+function bottleHTML(d){ return '<img src="img/'+d.key+'.png" alt="Шоро '+d.name+'" draggable="false">'; }
+
+/* ===== Парящие ингредиенты ===== */
+function renderFly(d,instant){
+ ings.innerHTML='';
+ d.fly.forEach(function(k,i){
+  var p=POS[i], el=document.createElement('div');
+  el.className='ing'; el.dataset.depth=(i%2?1:-1)*(10+i*3);
+  el.style.left=p[0]+'%'; el.style.top=p[1]+'%';
+  el.innerHTML='<div class="ph" style="animation-delay:'+(-i*1.1)+'s"><img src="'+ph(k)+'" alt="'+SHORT[k]+'"></div><small>'+SHORT[k]+'</small>';
+  ings.appendChild(el);
+  if(!REDUCE && !instant){ el.animate([{opacity:0,transform:'translateY(60px) scale(.2) rotate(-50deg)'},{opacity:1,transform:'none'}],{duration:800,delay:250+i*100,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}); }
+ });
+}
+
+/* ===== Текст и данные ===== */
+function render(d){
+ $('#kind').textContent=d.kind.toUpperCase();
+ $('#name').textContent=d.name;
+ $('#desc').textContent=d.desc;
+ big.textContent=d.name;
+ $('#stats').innerHTML=
+  '<div class="stat"><b data-v="'+d.kcal+'">'+fmt(d.kcal)+'</b><small>ккал</small></div>'+
+  '<div class="stat"><b data-v="'+d.p+'">'+fmt(d.p)+'</b><small>белки, г</small></div>'+
+  '<div class="stat"><b data-v="'+d.f+'">'+fmt(d.f)+'</b><small>жиры, г</small></div>'+
+  '<div class="stat"><b data-v="'+d.c+'">'+fmt(d.c)+'</b><small>углеводы, г</small></div>';
+ $('#cl').innerHTML=d.comp.map(function(k,i){return '<li style="animation-delay:'+(i*60)+'ms"><img src="'+ph(k)+'" alt=""><span>'+ING[k]+'</span><i>'+(i+1)+'</i></li>';}).join('');
+ $('#cgrid').innerHTML=d.comp.map(function(k,i){return '<div class="cc"><div class="im"><img src="'+ph(k)+'" alt="'+ING[k]+'" loading="lazy"></div><div class="tx"><em>'+String(i+1).padStart(2,'0')+'</em><b>'+ING[k]+'</b></div></div>';}).join('');
+ $('#facts').innerHTML=
+  '<div class="fact"><b>Срок хранения</b>'+d.days+' дней</div>'+
+  '<div class="fact"><b>Хранить при</b>от +2 до +6 °C</div>'+
+  '<div class="fact"><b>Витамины</b>'+d.vit+'</div>'+
+  '<div class="fact"><b>Минералы</b>'+d.min+'</div>';
+ var items=[['ккал',d.kcal,120],['белки, г',d.p,6],['жиры, г',d.f,6],['углеводы, г',d.c,10]], C=2*Math.PI*52;
+ $('#nut').innerHTML=items.map(function(it){
+  return '<div class="ring glass"><svg viewBox="0 0 130 130"><circle class="tr" cx="65" cy="65" r="52"/><circle class="pg" cx="65" cy="65" r="52" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-to="'+(C*(1-Math.min(1,it[1]/it[2])))+'"/></svg><b data-v="'+it[1]+'">'+fmt(it[1])+'</b><small>'+it[0]+'</small></div>';
+ }).join('');
+ $$('#nut .pg').forEach(function(c){ if(REDUCE){c.style.strokeDashoffset=c.dataset.to;return;} requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.strokeDashoffset=c.dataset.to;});}); });
+ if(!REDUCE){ $$('#stats b,#nut b').forEach(function(b){ var to=parseFloat(b.dataset.v), t0=null;
+   (function st(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/900), e=1-Math.pow(1-p,3), v=to*e;
+    b.textContent=(to%1?fmt(v.toFixed(2).replace(/\.?0+$/,'')):Math.round(v)); if(p<1) requestAnimationFrame(st); else b.textContent=fmt(to); })(performance.now()); }); }
+ $$('.row').forEach(function(r,i){ r.classList.toggle('on',i===idx); });
+ $$('.sw').forEach(function(r,i){ r.classList.toggle('on',i===idx); });
+}
+
+/* ===== Смена напитка ===== */
+function show(i,dir,instant){
+ if(busy) return; busy=true;
+ var d=D[i], old=bt.firstElementChild;
+ setTheme(d);
+ function finish(){ renderFly(d,instant); render(d); busy=false; }
+ if(!old || REDUCE || instant){ bt.innerHTML=bottleHTML(d); finish(); return; }
+ var out=old.animate([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX('+(-dir*220)+'px) rotate('+(-dir*28)+'deg)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'});
+ big.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate('+(-50-dir*14)+'%,-50%)',opacity:0}],{duration:300,easing:'ease-in'});
+ out.onfinish=function(){
+  bt.innerHTML=bottleHTML(d);
+  var nb=bt.firstElementChild;
+  nb.animate([{transform:'translateX('+(dir*220)+'px) rotate('+(dir*28)+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,1.2,.4,1)'});
+  big.animate([{transform:'translate('+(-50+dir*14)+'%,-50%)',opacity:0},{transform:'translate(-50%,-50%)',opacity:1}],{duration:620,easing:'cubic-bezier(.2,1,.3,1)'});
+  finish();
+ };
+}
+function go(n,dir){ var ni=(n+D.length)%D.length; if(ni===idx||busy) return; idx=ni; show(idx,dir||(1)); }
+
+/* ===== Переключатель ===== */
+$('#switch').innerHTML=D.map(function(d,i){return '<button class="sw'+(i===0?' on':'')+'" data-i="'+i+'" aria-label="'+d.name+'"><img src="img/'+d.key+'.png" alt=""><span>'+d.name+'</span></button>';}).join('');
+$('#switch').addEventListener('click',function(e){ var b=e.target.closest('.sw'); if(!b) return; var i=+b.dataset.i; go(i,i>idx?1:-1); });
+$('#prev').addEventListener('click',function(){ go(idx-1,-1); });
+$('#next').addEventListener('click',function(){ go(idx+1,1); });
+addEventListener('keydown',function(e){ if(e.key==='ArrowRight') go(idx+1,1); if(e.key==='ArrowLeft') go(idx-1,-1); });
+var sx=null,sy=null;
+$('#stage').addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; });
+addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null; if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){ if(dx<0) go(idx+1,1); else go(idx-1,-1); } });
+
+/* ===== Сравнение ===== */
+var maxK=Math.max.apply(null,D.map(function(d){return d.kcal;}));
+$('#cmpbox').innerHTML=D.map(function(d,i){return '<div class="row" data-i="'+i+'"><img src="img/'+d.key+'.png" alt=""><span>'+d.name+'</span><div class="bar"><i data-w="'+(d.kcal/maxK*100)+'" style="background:linear-gradient(90deg,'+d.c1+','+d.c2+')"></i></div><em>'+fmt(d.kcal)+' ккал</em></div>';}).join('');
+$('#cmpbox').addEventListener('click',function(e){ var r=e.target.closest('.row'); if(!r) return; var i=+r.dataset.i; scrollTo({top:0,behavior:REDUCE?'auto':'smooth'}); setTimeout(function(){ go(i,i>idx?1:-1); },REDUCE?0:450); });
+
+/* ===== Параллакс за мышью (ПК) ===== */
+if(!REDUCE && matchMedia('(hover:hover)').matches){
+ var mx=0,my=0,tx=0,ty=0;
+ $('#hero').addEventListener('pointermove',function(e){ var r=this.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width*2-1; ty=(e.clientY-r.top)/r.height*2-1; });
+ (function loop(){ mx+=(tx-mx)*.07; my+=(ty-my)*.07;
+  var b=bt.firstElementChild; if(b){ bt.style.transform='translate(calc(-50% + '+(mx*-14)+'px),calc(-50% + '+(my*-10)+'px)) rotateY('+(mx*8)+'deg) rotateX('+(my*-4)+'deg)'; }
+  $$('.ing').forEach(function(el){ var d=+el.dataset.depth||12; el.style.transform='translate('+(mx*d*1.6)+'px,'+(my*d)+'px)'; });
+  big.style.marginLeft=(mx*22)+'px';
+  requestAnimationFrame(loop); })();
+}
+
+/* ===== Появление при прокрутке ===== */
+function reveal(el){ el.classList.add('in'); $$('.bar i',el).forEach(function(b){ b.style.width=b.dataset.w+'%'; }); }
+if('IntersectionObserver' in window && !REDUCE){
+ var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ reveal(en.target); io.unobserve(en.target);} }); },{threshold:.12});
+ $$('.rv').forEach(function(el){ io.observe(el); });
+}else{ $$('.rv').forEach(reveal); }
+
+/* ===== Прогресс и пузырьки ===== */
+var bar=$('#bar');
+addEventListener('scroll',function(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; },{passive:true});
+var cv=$('#fx'), cx=cv.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1), P=[];
+function sz(){ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; }
+sz(); addEventListener('resize',sz);
+for(var k=0;k<(innerWidth<700?24:56);k++) P.push({x:Math.random(),y:Math.random(),r:Math.random()*6+1.5,v:Math.random()*.0005+.00015,a:Math.random()*6});
+function tick(){ cx.clearRect(0,0,cv.width,cv.height); P.forEach(function(p){ p.y-=p.v; p.a+=.015; if(p.y<-.03){p.y=1.03;p.x=Math.random();}
+  cx.beginPath(); cx.arc((p.x+Math.sin(p.a)*.01)*cv.width,p.y*cv.height,p.r*dpr,0,7); cx.fillStyle='rgba(255,255,255,'+(.09+.07*Math.sin(p.a))+')'; cx.fill(); }); requestAnimationFrame(tick); }
+if(!REDUCE) tick();
+
+/* ===== Авторы фото ингредиентов ===== */
+fetch('ing/credits.json').then(function(r){return r.json();}).then(function(c){
+ $('#credits').innerHTML=Object.keys(c).map(function(k){ var v=c[k]; var who=(v.artist||'').replace(/[<>]/g,'');
+  return '<li>'+(SHORT[k]||k)+': <a href="'+v.source+'" target="_blank" rel="noopener">'+(who||'автор на Commons')+'</a>, '+v.license+'</li>'; }).join('');
+}).catch(function(){ $('#credits').innerHTML='<li>Авторы и лицензии указаны на страницах файлов в commons.wikimedia.org</li>'; });
+
+/* ===== Старт ===== */
+setTheme(D[0]); bt.innerHTML=bottleHTML(D[0]); renderFly(D[0],true); render(D[0]);
+setTimeout(function(){ var i=$('#intro'); i.classList.add('gone'); setTimeout(function(){i.remove();},1000); },REDUCE?0:2100);
+})();
+</script>
+</body>
+</html>

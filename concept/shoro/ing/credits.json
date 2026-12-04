@@ -1,0 +1,86 @@
+{
+ "water": {
+  "file": "File:Water drop 001.jpg",
+  "license": "CC BY 2.0",
+  "artist": "José Manuel Suárez from Spain",
+  "source": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg"
+ },
+ "milk": {
+  "file": "File:2014-02-10-Aftenmælk (12622321964).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Ole Palnatoke Andersen",
+  "source": "https://commons.wikimedia.org/wiki/File:2014-02-10-Aftenm%C3%A6lk_(12622321964).jpg"
+ },
+ "barley": {
+  "file": "File:Barley in Slovenia.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Lucash",
+  "source": "https://commons.wikimedia.org/wiki/File:Barley_in_Slovenia.jpg"
+ },
+ "corn": {
+  "file": "File:Yellow Corn on the Cob (35115370841).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Willis Lam",
+  "source": "https://commons.wikimedia.org/wiki/File:Yellow_Corn_on_the_Cob_(35115370841).jpg"
+ },
+ "wheat": {
+  "file": "File:Ears of wheat.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Daniela M.",
+  "source": "https://commons.wikimedia.org/wiki/File:Ears_of_wheat.jpg"
+ },
+ "oats": {
+  "file": "File:Rolled oats 2.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Yonygg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolled_oats_2.jpg"
+ },
+ "malt": {
+  "file": "File:Malt.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "my friend, Y. Kohno",
+  "source": "https://commons.wikimedia.org/wiki/File:Malt.JPG"
+ },
+ "butter": {
+  "file": "File:-2021-09-15 Blackberry & Apple jelly on toast, Trimingham, Norfolk.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolforn@gmail.com) if you",
+  "source": "https://commons.wikimedia.org/wiki/File:-2021-09-15_Blackberry_%26_Apple_jelly_on_toast,_Trimingham,_Norfolk.JPG"
+ },
+ "flour": {
+  "file": "File:All-Purpose Flour (4107895947).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Veganbaking.net from USA",
+  "source": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg"
+ },
+ "salt": {
+  "file": "File:Salt pile in Goa (traditional salt at Batim).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Fredericknoronha",
+  "source": "https://commons.wikimedia.org/wiki/File:Salt_pile_in_Goa_(traditional_salt_at_Batim).jpg"
+ },
+ "yeast": {
+  "file": "File:Bierhefetabletten.jpg",
+  "license": "CC0",
+  "artist": "LordToran",
+  "source": "https://commons.wikimedia.org/wiki/File:Bierhefetabletten.jpg"
+ },
+ "probiotic": {
+  "file": "File:Lactobacillus (Gram+).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Yelen",
+  "source": "https://commons.wikimedia.org/wiki/File:Lactobacillus_(Gram%2B).jpg"
+ },
+ "co2": {
+  "file": "File:Surface Tension bubble.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Wyatt Tyrone Smith",
+  "source": "https://commons.wikimedia.org/wiki/File:Surface_Tension_bubble.jpg"
+ },
+ "cultures": {
+  "file": "File:L. reuteri.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Anastasiia Dmytriv",
+  "source": "https://commons.wikimedia.org/wiki/File:L._reuteri.jpg"
+ }
+}
